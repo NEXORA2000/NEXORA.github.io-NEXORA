@@ -5,16 +5,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEXORA | Premium Streetwear</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   background: #050505;
   color: white;
   font-family: Arial, sans-serif;
 }
+
 header {
-  padding: 22px 18px;
+  padding: 12px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -23,32 +28,40 @@ header {
   position: sticky;
   top: 0;
   background: #050505ee;
+  z-index: 10;
 }
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 5px;
+
+.logo img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
 }
+
 nav a {
   color: white;
   text-decoration: none;
   margin-left: 14px;
   font-size: 13px;
 }
+
 .hero {
   text-align: center;
   padding: 95px 20px;
 }
+
 .hero h1 {
   font-size: clamp(45px, 10vw, 85px);
   letter-spacing: 10px;
   margin: 0;
   text-shadow: 0 0 15px white, 0 0 35px #aaa;
 }
+
 .hero p {
   color: #aaa;
   letter-spacing: 4px;
 }
+
 .hero a, .buy {
   display: inline-block;
   margin-top: 25px;
@@ -60,17 +73,23 @@ nav a {
   cursor: pointer;
   transition: .3s;
 }
+
 .hero a:hover, .buy:hover {
   background: white;
   color: black;
   box-shadow: 0 0 20px white;
 }
-section { padding: 45px 20px; }
+
+section {
+  padding: 45px 20px;
+}
+
 h2 {
   text-align: center;
   letter-spacing: 5px;
   margin-bottom: 35px;
 }
+
 .products {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -78,6 +97,7 @@ h2 {
   max-width: 1000px;
   margin: auto;
 }
+
 .product {
   background: #101010;
   border: 1px solid #292929;
@@ -85,11 +105,13 @@ h2 {
   text-align: center;
   transition: .3s;
 }
+
 .product:hover {
   border-color: white;
   box-shadow: 0 0 18px #ffffff55;
   transform: translateY(-4px);
 }
+
 .product-art {
   height: 210px;
   display: grid;
@@ -97,9 +119,19 @@ h2 {
   background: linear-gradient(145deg,#222,#080808);
   font-size: 55px;
 }
-.product h3 { letter-spacing: 2px; }
-.product p { color: #aaa; }
-.buy { margin-top: 8px; }
+
+.product h3 {
+  letter-spacing: 2px;
+}
+
+.product p {
+  color: #aaa;
+}
+
+.buy {
+  margin-top: 8px;
+}
+
 .about {
   text-align: center;
   color: #aaa;
@@ -107,10 +139,12 @@ h2 {
   margin: auto;
   line-height: 1.8;
 }
+
 #cart {
   text-align: center;
   border-top: 1px solid #333;
 }
+
 footer {
   padding: 25px;
   text-align: center;
@@ -120,10 +154,14 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">NEXORA ✦</div>
+  <div class="logo">
+    <img src="logo-nexora.webp" alt="Logo NEXORA">
+  </div>
+
   <nav>
     <a href="#collection">COLLECTION</a>
     <a href="#about">ABOUT</a>
@@ -139,6 +177,7 @@ footer {
 
 <section id="collection">
   <h2>COLLECTION</h2>
+
   <div class="products">
 
     <div class="product">
@@ -170,6 +209,7 @@ footer {
 
 <section id="about">
   <h2>ABOUT NEXORA</h2>
+
   <p class="about">
     NEXORA, c'est plus qu'un vêtement.
     C'est une identité, une vision et un style.
@@ -192,7 +232,9 @@ let cart = [];
 
 function addToCart(name) {
   cart.push(name);
+
   document.getElementById("count").textContent = cart.length;
+
   document.getElementById("items").innerHTML =
     cart.map(item => "• " + item).join("<br>");
 }
