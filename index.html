@@ -8,149 +8,219 @@
 
 <style>
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
   background: #050505;
   color: white;
   font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 12px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #333;
-  box-shadow: 0 2px 18px #ffffff18;
+  padding: 20px 7%;
+  background: #080808;
+  border-bottom: 1px solid #292929;
   position: sticky;
   top: 0;
-  background: #050505ee;
   z-index: 10;
 }
 
 .logo img {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-  display: block;
+  width: 120px;
+  height: auto;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin-left: 14px;
-  font-size: 13px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  text-shadow: 0 0 12px white;
 }
 
 .hero {
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  padding: 95px 20px;
+  padding: 30px;
+  background:
+    radial-gradient(ellipse at center, #202020 0%, #050505 65%);
 }
 
 .hero h1 {
-  font-size: clamp(45px, 10vw, 85px);
-  letter-spacing: 10px;
-  margin: 0;
-  text-shadow: 0 0 15px white, 0 0 35px #aaa;
+  font-size: clamp(55px, 12vw, 110px);
+  letter-spacing: 15px;
+  text-shadow: 0 0 20px #ffffff55;
 }
 
 .hero p {
+  letter-spacing: 5px;
+  margin: 20px 0 40px;
   color: #aaa;
-  letter-spacing: 4px;
 }
 
-.hero a, .buy {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 13px 25px;
-  border: 1px solid white;
+.hero a {
   color: white;
-  background: transparent;
   text-decoration: none;
-  cursor: pointer;
-  transition: .3s;
+  border: 1px solid white;
+  padding: 16px 30px;
+  letter-spacing: 2px;
+  transition: 0.3s;
 }
 
-.hero a:hover, .buy:hover {
+.hero a:hover {
   background: white;
   color: black;
-  box-shadow: 0 0 20px white;
+  box-shadow: 0 0 20px #ffffff77;
 }
 
 section {
-  padding: 45px 20px;
+  padding: 90px 7%;
 }
 
-h2 {
+section h2 {
   text-align: center;
-  letter-spacing: 5px;
-  margin-bottom: 35px;
+  font-size: 30px;
+  letter-spacing: 7px;
+  margin-bottom: 55px;
 }
 
 .products {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-  max-width: 1000px;
-  margin: auto;
+  gap: 30px;
 }
 
 .product {
   background: #101010;
   border: 1px solid #292929;
-  padding: 18px;
+  padding: 20px;
   text-align: center;
-  transition: .3s;
+  transition: 0.3s;
 }
 
 .product:hover {
   border-color: white;
-  box-shadow: 0 0 18px #ffffff55;
-  transform: translateY(-4px);
+  box-shadow: 0 0 20px #ffffff22;
+  transform: translateY(-5px);
 }
 
 .product-art {
-  height: 210px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg,#222,#080808);
-  font-size: 55px;
+  height: 240px;
+  background: linear-gradient(145deg, #222, #080808);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  margin-bottom: 25px;
 }
 
 .product h3 {
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
 }
 
 .product p {
-  color: #aaa;
+  color: #999;
+  margin: 12px 0;
 }
 
 .buy {
-  margin-top: 8px;
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: white;
+  color: black;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 2px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.buy:hover {
+  background: #ccc;
 }
 
 .about {
-  text-align: center;
-  color: #aaa;
   max-width: 650px;
   margin: auto;
-  line-height: 1.8;
+  text-align: center;
+  line-height: 2;
+  color: #aaa;
+  font-size: 16px;
 }
 
 #cart {
+  background: #0b0b0b;
+}
+
+#items {
   text-align: center;
-  border-top: 1px solid #333;
+  color: #aaa;
+  line-height: 2.5;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.remove {
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #555;
+  padding: 5px 10px;
+  cursor: pointer;
 }
 
 footer {
-  padding: 25px;
   text-align: center;
-  color: #777;
-  border-top: 1px solid #333;
-  font-size: 12px;
+  padding: 30px;
+  color: #666;
+  border-top: 1px solid #222;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+@media(max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    gap: 13px;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 500px;
+  }
 }
 </style>
 </head>
@@ -159,7 +229,7 @@ footer {
 
 <header>
   <div class="logo">
-    <img src="logo-nexora.webp" alt="Logo NEXORA">
+    <img src="logo-nexora.webp" alt="NEXORA">
   </div>
 
   <nav>
@@ -181,19 +251,23 @@ footer {
   <div class="products">
 
     <div class="product">
-      <div class="product-art">✦</div>
+      <div class="product-art">N</div>
       <h3>NEXORA TEE</h3>
       <p>T-shirt premium noir</p>
       <p>Prix à définir</p>
-      <button class="buy" onclick="addToCart('NEXORA TEE')">AJOUTER</button>
+      <button class="buy" onclick="addToCart('NEXORA TEE')">
+        AJOUTER AU PANIER
+      </button>
     </div>
 
     <div class="product">
-      <div class="product-art">✧</div>
+      <div class="product-art">N</div>
       <h3>NEXORA HOODIE</h3>
       <p>Hoodie premium noir</p>
       <p>Prix à définir</p>
-      <button class="buy" onclick="addToCart('NEXORA HOODIE')">AJOUTER</button>
+      <button class="buy" onclick="addToCart('NEXORA HOODIE')">
+        AJOUTER AU PANIER
+      </button>
     </div>
 
     <div class="product">
@@ -201,7 +275,9 @@ footer {
       <h3>NEXORA ESSENTIAL</h3>
       <p>Le style dans sa simplicité</p>
       <p>Prix à définir</p>
-      <button class="buy" onclick="addToCart('NEXORA ESSENTIAL')">AJOUTER</button>
+      <button class="buy" onclick="addToCart('NEXORA ESSENTIAL')">
+        AJOUTER AU PANIER
+      </button>
     </div>
 
   </div>
@@ -220,7 +296,7 @@ footer {
 
 <section id="cart">
   <h2>MON PANIER</h2>
-  <p id="items">Ton panier est vide.</p>
+  <div id="items">Ton panier est vide.</div>
 </section>
 
 <footer>
@@ -232,11 +308,33 @@ let cart = [];
 
 function addToCart(name) {
   cart.push(name);
+  updateCart();
+}
 
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function updateCart() {
   document.getElementById("count").textContent = cart.length;
 
-  document.getElementById("items").innerHTML =
-    cart.map(item => "• " + item).join("<br>");
+  const items = document.getElementById("items");
+
+  if (cart.length === 0) {
+    items.textContent = "Ton panier est vide.";
+    return;
+  }
+
+  items.innerHTML = cart.map((item, index) => `
+    <div class="cart-item">
+      <span>${item}</span>
+      <button class="remove"
+      onclick="removeFromCart(${index})">
+        RETIRER
+      </button>
+    </div>
+  `).join("");
 }
 </script>
 
