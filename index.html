@@ -7,220 +7,161 @@
 <title>NEXORA | Premium Streetwear</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
 
 body {
+  margin: 0;
   background: #050505;
   color: white;
   font-family: Arial, sans-serif;
 }
 
 header {
+  padding: 12px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 7%;
-  background: #080808;
-  border-bottom: 1px solid #292929;
+  border-bottom: 1px solid #333;
+  box-shadow: 0 2px 18px #ffffff18;
   position: sticky;
   top: 0;
+  background: #050505ee;
   z-index: 10;
 }
 
 .logo img {
-  width: 120px;
-  height: auto;
-}
-
-nav {
-  display: flex;
-  gap: 25px;
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  font-size: 12px;
-  letter-spacing: 2px;
-  transition: 0.3s;
-}
-
-nav a:hover {
-  text-shadow: 0 0 12px white;
+  margin-left: 14px;
+  font-size: 13px;
 }
 
 .hero {
-  min-height: 600px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   text-align: center;
-  padding: 30px;
-  background:
-    radial-gradient(ellipse at center, #202020 0%, #050505 65%);
+  padding: 95px 20px;
 }
 
 .hero h1 {
-  font-size: clamp(55px, 12vw, 110px);
-  letter-spacing: 15px;
-  text-shadow: 0 0 20px #ffffff55;
+  font-size: clamp(45px, 10vw, 85px);
+  letter-spacing: 10px;
+  margin: 0;
+  text-shadow: 0 0 15px white, 0 0 35px #aaa;
 }
 
 .hero p {
-  letter-spacing: 5px;
-  margin: 20px 0 40px;
   color: #aaa;
+  letter-spacing: 4px;
 }
 
-.hero a {
-  color: white;
-  text-decoration: none;
+.hero a, .buy {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 25px;
   border: 1px solid white;
-  padding: 16px 30px;
-  letter-spacing: 2px;
-  transition: 0.3s;
+  color: white;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .3s;
 }
 
-.hero a:hover {
+.hero a:hover, .buy:hover {
   background: white;
   color: black;
-  box-shadow: 0 0 20px #ffffff77;
+  box-shadow: 0 0 20px white;
 }
 
-section {
-  padding: 90px 7%;
-}
+section { padding: 45px 20px; }
 
-section h2 {
+h2 {
   text-align: center;
-  font-size: 30px;
-  letter-spacing: 7px;
-  margin-bottom: 55px;
+  letter-spacing: 5px;
+  margin-bottom: 35px;
 }
 
 .products {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 30px;
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
 }
 
 .product {
   background: #101010;
   border: 1px solid #292929;
-  padding: 20px;
+  padding: 18px;
   text-align: center;
-  transition: 0.3s;
-}
-
-.product:hover {
-  border-color: white;
-  box-shadow: 0 0 20px #ffffff22;
-  transform: translateY(-5px);
 }
 
 .product-art {
-  height: 240px;
-  background: linear-gradient(145deg, #222, #080808);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 65px;
-  margin-bottom: 25px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg,#222,#080808);
+  font-size: 55px;
 }
 
-.product h3 {
-  letter-spacing: 3px;
-  margin-bottom: 12px;
-}
-
-.product p {
-  color: #999;
-  margin: 12px 0;
-}
-
-.buy {
-  width: 100%;
-  padding: 14px;
-  margin-top: 15px;
-  background: white;
-  color: black;
-  border: none;
-  cursor: pointer;
-  letter-spacing: 2px;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.buy:hover {
-  background: #ccc;
-}
+.product h3 { letter-spacing: 2px; }
+.product p { color: #aaa; }
+.buy { margin-top: 8px; }
 
 .about {
+  text-align: center;
+  color: #aaa;
   max-width: 650px;
   margin: auto;
-  text-align: center;
-  line-height: 2;
-  color: #aaa;
-  font-size: 16px;
+  line-height: 1.8;
 }
 
 #cart {
-  background: #0b0b0b;
-}
-
-#items {
   text-align: center;
-  color: #aaa;
-  line-height: 2.5;
+  border-top: 1px solid #333;
 }
 
 .cart-item {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
+  max-width: 500px;
+  margin: 12px auto;
+  padding: 15px;
+  background: #101010;
+  border: 1px solid #333;
+  flex-wrap: wrap;
 }
 
-.remove {
+.cart-item button {
   background: transparent;
-  color: #aaa;
-  border: 1px solid #555;
-  padding: 5px 10px;
+  color: white;
+  border: 1px solid #777;
+  padding: 7px 12px;
   cursor: pointer;
 }
 
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #666;
-  border-top: 1px solid #222;
-  letter-spacing: 2px;
-  font-size: 11px;
+.cart-item button:hover {
+  background: white;
+  color: black;
 }
 
-@media(max-width: 600px) {
-  header {
-    flex-direction: column;
-    gap: 20px;
-  }
+#total {
+  font-size: 20px;
+  margin-top: 25px;
+}
 
-  nav {
-    gap: 13px;
-  }
-
-  nav a {
-    font-size: 10px;
-  }
-
-  .hero {
-    min-height: 500px;
-  }
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #777;
+  border-top: 1px solid #333;
+  font-size: 12px;
 }
 </style>
 </head>
@@ -229,7 +170,7 @@ footer {
 
 <header>
   <div class="logo">
-    <img src="logo-nexora.webp" alt="NEXORA">
+    <img src="logo-nexora.webp" alt="Logo NEXORA">
   </div>
 
   <nav>
@@ -251,23 +192,19 @@ footer {
   <div class="products">
 
     <div class="product">
-      <div class="product-art">N</div>
-      <h3>NEXORA TEE</h3>
+      <div class="product-art">✦</div>
+      <h3>NEXORA T-SHIRT</h3>
       <p>T-shirt premium noir</p>
       <p>Prix à définir</p>
-      <button class="buy" onclick="addToCart('NEXORA TEE')">
-        AJOUTER AU PANIER
-      </button>
+      <button class="buy" onclick="addToCart('NEXORA T-SHIRT')">AJOUTER</button>
     </div>
 
     <div class="product">
-      <div class="product-art">N</div>
+      <div class="product-art">✧</div>
       <h3>NEXORA HOODIE</h3>
       <p>Hoodie premium noir</p>
       <p>Prix à définir</p>
-      <button class="buy" onclick="addToCart('NEXORA HOODIE')">
-        AJOUTER AU PANIER
-      </button>
+      <button class="buy" onclick="addToCart('NEXORA HOODIE')">AJOUTER</button>
     </div>
 
     <div class="product">
@@ -275,9 +212,7 @@ footer {
       <h3>NEXORA ESSENTIAL</h3>
       <p>Le style dans sa simplicité</p>
       <p>Prix à définir</p>
-      <button class="buy" onclick="addToCart('NEXORA ESSENTIAL')">
-        AJOUTER AU PANIER
-      </button>
+      <button class="buy" onclick="addToCart('NEXORA ESSENTIAL')">AJOUTER</button>
     </div>
 
   </div>
@@ -297,6 +232,7 @@ footer {
 <section id="cart">
   <h2>MON PANIER</h2>
   <div id="items">Ton panier est vide.</div>
+  <p id="total">Total : 0,00 $ CAD</p>
 </section>
 
 <footer>
@@ -304,38 +240,101 @@ footer {
 </footer>
 
 <script>
-let cart = [];
+const prices = {
+  "NEXORA T-SHIRT": 0,
+  "NEXORA HOODIE": 0,
+  "NEXORA ESSENTIAL": 0
+};
+
+let cart = JSON.parse(localStorage.getItem("nexora-cart")) || [];
+
+function saveCart() {
+  localStorage.setItem("nexora-cart", JSON.stringify(cart));
+}
 
 function addToCart(name) {
-  cart.push(name);
+  const existing = cart.find(item => item.name === name);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({ name: name, quantity: 1 });
+  }
+
+  saveCart();
   updateCart();
 }
 
-function removeFromCart(index) {
-  cart.splice(index, 1);
+function changeQuantity(name, amount) {
+  const item = cart.find(item => item.name === name);
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(item => item.name !== name);
+  }
+
+  saveCart();
+  updateCart();
+}
+
+function removeItem(name) {
+  cart = cart.filter(item => item.name !== name);
+  saveCart();
   updateCart();
 }
 
 function updateCart() {
-  document.getElementById("count").textContent = cart.length;
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  document.getElementById("count").textContent = count;
 
   const items = document.getElementById("items");
 
   if (cart.length === 0) {
     items.textContent = "Ton panier est vide.";
-    return;
+  } else {
+    items.innerHTML = "";
+
+    cart.forEach(item => {
+      const line = document.createElement("div");
+      line.className = "cart-item";
+
+      const name = document.createElement("span");
+      name.textContent = item.name + " × " + item.quantity;
+
+      const controls = document.createElement("div");
+
+      const minus = document.createElement("button");
+      minus.textContent = "−";
+      minus.onclick = () => changeQuantity(item.name, -1);
+
+      const plus = document.createElement("button");
+      plus.textContent = "+";
+      plus.onclick = () => changeQuantity(item.name, 1);
+
+      const remove = document.createElement("button");
+      remove.textContent = "SUPPRIMER";
+      remove.onclick = () => removeItem(item.name);
+
+      controls.append(minus, plus, remove);
+      line.append(name, controls);
+      items.appendChild(line);
+    });
   }
 
-  items.innerHTML = cart.map((item, index) => `
-    <div class="cart-item">
-      <span>${item}</span>
-      <button class="remove"
-      onclick="removeFromCart(${index})">
-        RETIRER
-      </button>
-    </div>
-  `).join("");
+  const total = cart.reduce(
+    (sum, item) => sum + prices[item.name] * item.quantity,
+    0
+  );
+
+  document.getElementById("total").textContent =
+    "Total : " + total.toFixed(2).replace(".", ",") + " $ CAD";
 }
+
+updateCart();
 </script>
 
 </body>
