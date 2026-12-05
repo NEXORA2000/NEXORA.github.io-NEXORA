@@ -120,42 +120,6 @@ h2 {
   line-height: 1.8;
 }
 
-#cart {
-  text-align: center;
-  border-top: 1px solid #333;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  max-width: 500px;
-  margin: 12px auto;
-  padding: 15px;
-  background: #101010;
-  border: 1px solid #333;
-  flex-wrap: wrap;
-}
-
-.cart-item button {
-  background: transparent;
-  color: white;
-  border: 1px solid #777;
-  padding: 7px 12px;
-  cursor: pointer;
-}
-
-.cart-item button:hover {
-  background: white;
-  color: black;
-}
-
-#total {
-  font-size: 20px;
-  margin-top: 25px;
-}
-
 footer {
   padding: 25px;
   text-align: center;
@@ -176,7 +140,7 @@ footer {
   <nav>
     <a href="#collection">COLLECTION</a>
     <a href="#about">ABOUT</a>
-    <a href="#cart">PANIER (<span id="count">0</span>)</a>
+    <a href="panier.html">PANIER (<span id="count">0</span>)</a>
   </nav>
 </header>
 
@@ -229,30 +193,33 @@ footer {
   </p>
 </section>
 
-<section id="cart">
-  <h2>MON PANIER</h2>
-  <div id="items">Ton panier est vide.</div>
-  <p id="total">Total : 0,00 $ CAD</p>
-</section>
-
 <footer>
   © 2026 NEXORA — PREMIUM STREETWEAR
 </footer>
 
 <script>
-const prices = {
-  "NEXORA T-SHIRT": 0,
-  "NEXORA HOODIE": 0,
-  "NEXORA ESSENTIAL": 0
-};
+function getCart() {
+  let saved = JSON.parse(localStorage.getItem("nexora-cart") || "[]");
 
-let cart = JSON.parse(localStorage.getItem("nexora-cart")) || [];
+  return saved.map(item =>
+    typeof item === "string"
+      ? { name: item, quantity: 1 }
+      : item
+  );
+}
 
-function saveCart() {
+function saveCart(cart) {
   localStorage.setItem("nexora-cart", JSON.stringify(cart));
 }
 
+function updateCount() {
+  const cart = getCart();
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById("count").textContent = count;
+}
+
 function addToCart(name) {
+  const cart = getCart();
   const existing = cart.find(item => item.name === name);
 
   if (existing) {
@@ -261,80 +228,12 @@ function addToCart(name) {
     cart.push({ name: name, quantity: 1 });
   }
 
-  saveCart();
-  updateCart();
+  saveCart(cart);
+  updateCount();
+  alert(name + " ajouté au panier !");
 }
 
-function changeQuantity(name, amount) {
-  const item = cart.find(item => item.name === name);
-
-  if (!item) return;
-
-  item.quantity += amount;
-
-  if (item.quantity <= 0) {
-    cart = cart.filter(item => item.name !== name);
-  }
-
-  saveCart();
-  updateCart();
-}
-
-function removeItem(name) {
-  cart = cart.filter(item => item.name !== name);
-  saveCart();
-  updateCart();
-}
-
-function updateCart() {
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-
-  document.getElementById("count").textContent = count;
-
-  const items = document.getElementById("items");
-
-  if (cart.length === 0) {
-    items.textContent = "Ton panier est vide.";
-  } else {
-    items.innerHTML = "";
-
-    cart.forEach(item => {
-      const line = document.createElement("div");
-      line.className = "cart-item";
-
-      const name = document.createElement("span");
-      name.textContent = item.name + " × " + item.quantity;
-
-      const controls = document.createElement("div");
-
-      const minus = document.createElement("button");
-      minus.textContent = "−";
-      minus.onclick = () => changeQuantity(item.name, -1);
-
-      const plus = document.createElement("button");
-      plus.textContent = "+";
-      plus.onclick = () => changeQuantity(item.name, 1);
-
-      const remove = document.createElement("button");
-      remove.textContent = "SUPPRIMER";
-      remove.onclick = () => removeItem(item.name);
-
-      controls.append(minus, plus, remove);
-      line.append(name, controls);
-      items.appendChild(line);
-    });
-  }
-
-  const total = cart.reduce(
-    (sum, item) => sum + prices[item.name] * item.quantity,
-    0
-  );
-
-  document.getElementById("total").textContent =
-    "Total : " + total.toFixed(2).replace(".", ",") + " $ CAD";
-}
-
-updateCart();
+updateCount();
 </script>
 
 </body>
