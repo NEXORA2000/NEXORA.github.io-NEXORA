@@ -7,125 +7,189 @@
 <title>NEXORA | Premium Streetwear</title>
 
 <style>
-* { box-sizing: border-box; }
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-  margin: 0;
-  background: #050505;
-  color: white;
-  font-family: Arial, sans-serif;
+  background:#050505;
+  color:white;
+  font-family:Arial,sans-serif;
 }
 
 header {
-  padding: 12px 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #333;
-  box-shadow: 0 2px 18px #ffffff18;
-  position: sticky;
-  top: 0;
-  background: #050505ee;
-  z-index: 10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 5%;
+  background:#050505ee;
+  border-bottom:1px solid #222;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 
 .logo img {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
+  width:65px;
+  height:65px;
+  object-fit:contain;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:20px;
 }
 
 nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 14px;
-  font-size: 13px;
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+.language {
+  position:relative;
+}
+
+.lang-button {
+  background:transparent;
+  border:1px solid #555;
+  color:white;
+  padding:10px 14px;
+  cursor:pointer;
+  letter-spacing:1px;
+}
+
+.lang-menu {
+  display:none;
+  position:absolute;
+  top:45px;
+  right:0;
+  width:155px;
+  background:#111;
+  border:1px solid #444;
+  z-index:20;
+}
+
+.lang-menu.show {
+  display:block;
+}
+
+.lang-menu button {
+  display:block;
+  width:100%;
+  padding:13px;
+  background:transparent;
+  color:white;
+  border:0;
+  text-align:left;
+  cursor:pointer;
+}
+
+.lang-menu button:hover {
+  background:#292929;
 }
 
 .hero {
-  text-align: center;
-  padding: 95px 20px;
+  min-height:420px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
 }
 
 .hero h1 {
-  font-size: clamp(45px, 10vw, 85px);
-  letter-spacing: 10px;
-  margin: 0;
-  text-shadow: 0 0 15px white, 0 0 35px #aaa;
+  font-size:clamp(35px,7vw,65px);
+  letter-spacing:5px;
 }
 
 .hero p {
-  color: #aaa;
-  letter-spacing: 4px;
+  margin:20px 0;
+  color:#aaa;
+  letter-spacing:2px;
 }
 
-.hero a, .buy {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 13px 25px;
-  border: 1px solid white;
-  color: white;
-  background: transparent;
-  text-decoration: none;
-  cursor: pointer;
-  transition: .3s;
+.button {
+  display:inline-block;
+  background:white;
+  color:black;
+  padding:14px 25px;
+  text-decoration:none;
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
 }
 
-.hero a:hover, .buy:hover {
-  background: white;
-  color: black;
-  box-shadow: 0 0 20px white;
+section {
+  padding:65px 7%;
 }
 
-section { padding: 45px 20px; }
-
-h2 {
-  text-align: center;
-  letter-spacing: 5px;
-  margin-bottom: 35px;
+.section-title {
+  text-align:center;
+  font-size:28px;
+  letter-spacing:4px;
+  margin-bottom:40px;
 }
 
 .products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-  max-width: 1000px;
-  margin: auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
 }
 
 .product {
-  background: #101010;
-  border: 1px solid #292929;
-  padding: 18px;
-  text-align: center;
+  background:#101010;
+  border:1px solid #222;
+  padding:20px;
+  text-align:center;
 }
 
-.product-art {
-  height: 210px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg,#222,#080808);
-  font-size: 55px;
+.product-image {
+  height:230px;
+  background:#080808;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#555;
+  margin-bottom:20px;
 }
 
-.product h3 { letter-spacing: 2px; }
-.product p { color: #aaa; }
-.buy { margin-top: 8px; }
+.product h3 {
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+
+.product p {
+  color:#aaa;
+  margin-bottom:15px;
+}
+
+.product button {
+  width:100%;
+}
 
 .about {
-  text-align: center;
-  color: #aaa;
-  max-width: 650px;
-  margin: auto;
-  line-height: 1.8;
+  text-align:center;
+  color:#aaa;
+  line-height:1.8;
+  max-width:700px;
+  margin:auto;
 }
 
 footer {
-  padding: 25px;
-  text-align: center;
-  color: #777;
-  border-top: 1px solid #333;
-  font-size: 12px;
+  border-top:1px solid #222;
+  padding:25px;
+  text-align:center;
+  color:#777;
+}
+
+@media(max-width:600px) {
+  header { padding:12px; }
+  .logo img { width:48px; height:48px; }
+  nav { gap:10px; }
+  nav a { font-size:10px; }
+  .lang-button { padding:8px; font-size:10px; }
 }
 </style>
 </head>
@@ -138,74 +202,75 @@ footer {
   </div>
 
   <nav>
-    <a href="#collection">COLLECTION</a>
-    <a href="#about">ABOUT</a>
-    <a href="panier.html">PANIER (<span id="count">0</span>)</a>
+    <a href="#collection" id="nav-collection">COLLECTION</a>
+    <a href="#about" id="nav-about">À PROPOS</a>
+    <a href="panier.html"><span id="nav-cart">PANIER</span> (<span id="count">0</span>)</a>
+
+    <div class="language">
+      <button class="lang-button" onclick="toggleMenu()">LANGUE ▾</button>
+
+      <div class="lang-menu" id="langMenu">
+        <button onclick="setLanguage('fr')">🇫🇷 Français</button>
+        <button onclick="setLanguage('en')">🇬🇧 English</button>
+      </div>
+    </div>
   </nav>
 </header>
 
 <div class="hero">
-  <h1>NEXORA</h1>
-  <p>DEFINE YOUR OWN STYLE.</p>
-  <a href="#collection">DÉCOUVRIR LA COLLECTION</a>
+  <h1 id="hero-title">DEFINE YOUR OWN STYLE.</h1>
+  <p id="hero-text">PREMIUM STREETWEAR</p>
+  <a href="#collection" class="button" id="hero-button">DÉCOUVRIR LA COLLECTION</a>
 </div>
 
 <section id="collection">
-  <h2>COLLECTION</h2>
+  <h2 class="section-title" id="collection-title">COLLECTION</h2>
 
   <div class="products">
 
     <div class="product">
-      <div class="product-art">✦</div>
+      <div class="product-image">NEXORA T-SHIRT</div>
       <h3>NEXORA T-SHIRT</h3>
-      <p>T-shirt premium noir</p>
-      <p>Prix à définir</p>
-      <button class="buy" onclick="addToCart('NEXORA T-SHIRT')">AJOUTER</button>
+      <p id="tee-description">T-shirt premium noir</p>
+      <p id="tee-price">Prix à définir</p>
+      <button class="button" onclick="addToCart('NEXORA T-SHIRT')" id="tee-button">AJOUTER AU PANIER</button>
     </div>
 
     <div class="product">
-      <div class="product-art">✧</div>
+      <div class="product-image">NEXORA HOODIE</div>
       <h3>NEXORA HOODIE</h3>
-      <p>Hoodie premium noir</p>
-      <p>Prix à définir</p>
-      <button class="buy" onclick="addToCart('NEXORA HOODIE')">AJOUTER</button>
-    </div>
-
-    <div class="product">
-      <div class="product-art">N</div>
-      <h3>NEXORA ESSENTIAL</h3>
-      <p>Le style dans sa simplicité</p>
-      <p>Prix à définir</p>
-      <button class="buy" onclick="addToCart('NEXORA ESSENTIAL')">AJOUTER</button>
+      <p id="hoodie-description">Hoodie premium noir</p>
+      <p id="hoodie-price">Prix à définir</p>
+      <button class="button" onclick="addToCart('NEXORA HOODIE')" id="hoodie-button">AJOUTER AU PANIER</button>
     </div>
 
   </div>
 </section>
 
 <section id="about">
-  <h2>ABOUT NEXORA</h2>
-
-  <p class="about">
-    NEXORA, c'est plus qu'un vêtement.
-    C'est une identité, une vision et un style.
-    Créé pour ceux qui veulent se démarquer
-    sans avoir besoin d'en faire trop.
+  <h2 class="section-title" id="about-title">À PROPOS DE NEXORA</h2>
+  <p class="about" id="about-text">
+    NEXORA est une marque de streetwear premium créée pour ceux qui veulent définir leur propre style.
+    Simplicité, qualité et identité.
   </p>
 </section>
 
-<footer>
-  © 2026 NEXORA — PREMIUM STREETWEAR
+<footer id="footer-text">
+  © 2026 NEXORA — ALL RIGHTS RESERVED
 </footer>
 
 <script>
 function getCart() {
-  let saved = JSON.parse(localStorage.getItem("nexora-cart") || "[]");
-
-  return saved.map(item =>
-    typeof item === "string"
-      ? { name: item, quantity: 1 }
-      : item
-  );
+  try {
+    const cart = JSON.parse(localStorage.getItem("nexora-cart")) || [];
+    return cart.map(item =>
+      typeof item === "string"
+        ? {name:item, quantity:1}
+        : item
+    );
+  } catch {
+    return [];
+  }
 }
 
 function saveCart(cart) {
@@ -214,8 +279,8 @@ function saveCart(cart) {
 
 function updateCount() {
   const cart = getCart();
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-  document.getElementById("count").textContent = count;
+  const total = cart.reduce((sum,item) => sum + item.quantity, 0);
+  document.getElementById("count").textContent = total;
 }
 
 function addToCart(name) {
@@ -225,14 +290,91 @@ function addToCart(name) {
   if (existing) {
     existing.quantity++;
   } else {
-    cart.push({ name: name, quantity: 1 });
+    cart.push({name:name, quantity:1});
   }
 
   saveCart(cart);
   updateCount();
-  alert(name + " ajouté au panier !");
+
+  const lang = localStorage.getItem("nexora-language") || "fr";
+  alert(lang === "fr" ? "Produit ajouté au panier !" : "Product added to cart!");
 }
 
+const translations = {
+  fr: {
+    collection:"COLLECTION",
+    about:"À PROPOS",
+    cart:"PANIER",
+    heroTitle:"DEFINE YOUR OWN STYLE.",
+    heroText:"STREETWEAR PREMIUM",
+    heroButton:"DÉCOUVRIR LA COLLECTION",
+    teeDescription:"T-shirt premium noir",
+    hoodieDescription:"Hoodie premium noir",
+    price:"Prix à définir",
+    add:"AJOUTER AU PANIER",
+    aboutTitle:"À PROPOS DE NEXORA",
+    aboutText:"NEXORA est une marque de streetwear premium créée pour ceux qui veulent définir leur propre style. Simplicité, qualité et identité.",
+    footer:"© 2026 NEXORA — TOUS DROITS RÉSERVÉS"
+  },
+
+  en: {
+    collection:"COLLECTION",
+    about:"ABOUT",
+    cart:"CART",
+    heroTitle:"DEFINE YOUR OWN STYLE.",
+    heroText:"PREMIUM STREETWEAR",
+    heroButton:"DISCOVER THE COLLECTION",
+    teeDescription:"Premium black T-shirt",
+    hoodieDescription:"Premium black hoodie",
+    price:"Price to be announced",
+    add:"ADD TO CART",
+    aboutTitle:"ABOUT NEXORA",
+    aboutText:"NEXORA is a premium streetwear brand created for those who want to define their own style. Simplicity, quality and identity.",
+    footer:"© 2026 NEXORA — ALL RIGHTS RESERVED"
+  }
+};
+
+function setLanguage(lang) {
+  localStorage.setItem("nexora-language", lang);
+
+  const t = translations[lang];
+
+  document.documentElement.lang = lang;
+  document.getElementById("nav-collection").textContent = t.collection;
+  document.getElementById("nav-about").textContent = t.about;
+  document.getElementById("nav-cart").textContent = t.cart;
+  document.getElementById("hero-title").textContent = t.heroTitle;
+  document.getElementById("hero-text").textContent = t.heroText;
+  document.getElementById("hero-button").textContent = t.heroButton;
+  document.getElementById("collection-title").textContent = t.collection;
+  document.getElementById("tee-description").textContent = t.teeDescription;
+  document.getElementById("hoodie-description").textContent = t.hoodieDescription;
+  document.getElementById("tee-price").textContent = t.price;
+  document.getElementById("hoodie-price").textContent = t.price;
+  document.getElementById("tee-button").textContent = t.add;
+  document.getElementById("hoodie-button").textContent = t.add;
+  document.getElementById("about-title").textContent = t.aboutTitle;
+  document.getElementById("about-text").textContent = t.aboutText;
+  document.getElementById("footer-text").textContent = t.footer;
+
+  closeMenu();
+}
+
+function toggleMenu() {
+  document.getElementById("langMenu").classList.toggle("show");
+}
+
+function closeMenu() {
+  document.getElementById("langMenu").classList.remove("show");
+}
+
+document.addEventListener("click", function(event) {
+  if (!event.target.closest(".language")) {
+    closeMenu();
+  }
+});
+
+setLanguage(localStorage.getItem("nexora-language") || "fr");
 updateCount();
 </script>
 
