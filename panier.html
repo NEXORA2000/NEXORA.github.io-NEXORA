@@ -7,7 +7,11 @@
 <title>NEXORA | Cart</title>
 
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
 body {
   background:#050505;
@@ -15,22 +19,26 @@ body {
   font-family:Arial,sans-serif;
 }
 
+/* HEADER */
+
 header {
   display:flex;
   align-items:center;
   justify-content:space-between;
   padding:15px 5%;
-  border-bottom:1px solid #222;
+  border-bottom:1px solid #444;
+  box-shadow:0 0 12px rgba(255,255,255,0.12);
   position:sticky;
   top:0;
-  background:#050505ee;
-  z-index:10;
+  background:rgba(5,5,5,0.96);
+  z-index:100;
 }
 
 .logo img {
   width:65px;
   height:65px;
   object-fit:contain;
+  filter:drop-shadow(0 0 5px white);
 }
 
 nav {
@@ -43,16 +51,32 @@ nav a {
   color:white;
   text-decoration:none;
   font-size:13px;
+  letter-spacing:1px;
+  transition:0.3s;
 }
 
-.language { position:relative; }
+nav a:hover {
+  text-shadow:0 0 8px white, 0 0 15px white;
+}
+
+/* LANGUAGE */
+
+.language {
+  position:relative;
+}
 
 .lang-button {
   background:transparent;
-  border:1px solid #555;
   color:white;
+  border:1px solid white;
   padding:10px 14px;
   cursor:pointer;
+  box-shadow:0 0 6px white, inset 0 0 5px rgba(255,255,255,0.2);
+  transition:0.3s;
+}
+
+.lang-button:hover {
+  box-shadow:0 0 10px white, 0 0 22px white;
 }
 
 .lang-menu {
@@ -60,36 +84,48 @@ nav a {
   position:absolute;
   top:45px;
   right:0;
-  width:155px;
-  background:#111;
-  border:1px solid #444;
+  width:165px;
+  background:#080808;
+  border:1px solid white;
+  box-shadow:0 0 8px white, 0 0 20px rgba(255,255,255,0.35);
+  z-index:200;
 }
 
-.lang-menu.show { display:block; }
+.lang-menu.show {
+  display:block;
+}
 
 .lang-menu button {
   display:block;
   width:100%;
-  padding:13px;
+  padding:14px;
   background:transparent;
   color:white;
   border:0;
   text-align:left;
   cursor:pointer;
+  transition:0.3s;
 }
 
-.lang-menu button:hover { background:#292929; }
+.lang-menu button:hover {
+  background:#222;
+  text-shadow:0 0 8px white;
+}
+
+/* CART */
 
 main {
   max-width:800px;
   margin:auto;
   padding:60px 20px;
+  min-height:65vh;
 }
 
 h1 {
   text-align:center;
   letter-spacing:5px;
   margin-bottom:40px;
+  text-shadow:0 0 8px rgba(255,255,255,0.5);
 }
 
 .cart-item {
@@ -98,10 +134,19 @@ h1 {
   align-items:center;
   gap:15px;
   padding:20px 0;
-  border-bottom:1px solid #333;
+  border-bottom:1px solid #444;
+  transition:0.3s;
 }
 
-.cart-item h3 { font-size:15px; }
+.cart-item:hover {
+  border-bottom-color:white;
+  text-shadow:0 0 5px rgba(255,255,255,0.3);
+}
+
+.cart-item h3 {
+  font-size:15px;
+  letter-spacing:1px;
+}
 
 .controls {
   display:flex;
@@ -110,46 +155,88 @@ h1 {
 }
 
 .controls button {
-  background:#222;
+  background:transparent;
   color:white;
-  border:1px solid #555;
+  border:1px solid #aaa;
   padding:8px 12px;
   cursor:pointer;
+  transition:0.3s;
+}
+
+.controls button:hover {
+  border-color:white;
+  box-shadow:0 0 8px white;
 }
 
 .remove {
-  color:#ff7777 !important;
+  color:#fff !important;
 }
 
 .total {
   text-align:right;
   margin-top:30px;
   font-size:20px;
+  text-shadow:0 0 7px rgba(255,255,255,0.5);
 }
+
+/* CONTINUE BUTTON */
 
 .continue {
   display:inline-block;
   margin-top:30px;
-  background:white;
-  color:black;
+  background:transparent;
+  color:white;
   padding:14px 20px;
   text-decoration:none;
+  border:1px solid white;
+  box-shadow:0 0 7px white, inset 0 0 5px rgba(255,255,255,0.15);
+  transition:0.3s;
 }
+
+.continue:hover {
+  background:white;
+  color:black;
+  box-shadow:0 0 10px white, 0 0 25px white;
+}
+
+/* FOOTER */
 
 footer {
   text-align:center;
   padding:25px;
-  color:#777;
-  border-top:1px solid #222;
+  color:#888;
+  border-top:1px solid #444;
+  box-shadow:0 0 10px rgba(255,255,255,0.08);
 }
 
+/* MOBILE */
+
 @media(max-width:600px) {
-  header { padding:12px; }
-  .logo img { width:48px; height:48px; }
-  nav { gap:10px; }
-  nav a { font-size:10px; }
-  .lang-button { padding:8px; font-size:10px; }
-  .cart-item { flex-wrap:wrap; }
+  header {
+    padding:12px;
+  }
+
+  .logo img {
+    width:48px;
+    height:48px;
+  }
+
+  nav {
+    gap:10px;
+  }
+
+  nav a {
+    font-size:10px;
+  }
+
+  .lang-button {
+    padding:8px;
+    font-size:10px;
+  }
+
+  .cart-item {
+    flex-wrap:wrap;
+  }
 }
 </style>
 </head>
@@ -191,7 +278,7 @@ footer {
 </main>
 
 <footer id="footer-text">
-  © 2026 NEXORA — ALL RIGHTS RESERVED
+  © 2026 NEXORA — TOUS DROITS RÉSERVÉS
 </footer>
 
 <script>
@@ -224,11 +311,13 @@ const translations = {
   }
 };
 
-let currentLanguage = localStorage.getItem("nexora-language") || "fr";
+let currentLanguage =
+  localStorage.getItem("nexora-language") || "fr";
 
 function getCart() {
   try {
     const cart = JSON.parse(localStorage.getItem("nexora-cart")) || [];
+
     return cart.map(item =>
       typeof item === "string"
         ? {name:item, quantity:1}
@@ -298,6 +387,7 @@ function updateCart() {
 
 function changeQuantity(index,amount) {
   const cart = getCart();
+
   cart[index].quantity += amount;
 
   if (cart[index].quantity <= 0) {
@@ -310,13 +400,16 @@ function changeQuantity(index,amount) {
 
 function removeItem(index) {
   const cart = getCart();
+
   cart.splice(index,1);
+
   saveCart(cart);
   updateCart();
 }
 
 function setLanguage(lang) {
   currentLanguage = lang;
+
   localStorage.setItem("nexora-language",lang);
 
   const t = translations[lang];
